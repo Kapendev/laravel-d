@@ -1,4 +1,4 @@
-#!/bin/env sh
+#!/usr/bin/env sh
 
 # Regenerates the list of files that `laravel-d:setup` embeds into its executable.
 # Run this after adding or removing a file in packages/setup/source/template.

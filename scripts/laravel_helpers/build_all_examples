@@ -1,4 +1,4 @@
-#!/bin/env sh
+#!/usr/bin/env sh
 
 # Builds every example. Examples with unit tests are built as tests and run.
 # Usage: ./scripts/laravel_helpers/build_all_examples [compiler]

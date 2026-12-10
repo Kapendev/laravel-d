@@ -1,4 +1,4 @@
-#!/bin/env sh
+#!/usr/bin/env sh
 
 # Prints how long the framework and a new project take to compile, in seconds.
 # Run it before and after a change to see if the change makes compiling slower.

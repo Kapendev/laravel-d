@@ -1,4 +1,4 @@
-#!/bin/env sh
+#!/usr/bin/env sh
 
 # Builds and runs a single-file laravel-d program without DUB.
 # Usage: ./scripts/run <file.d> [compiler] [-- program arguments]

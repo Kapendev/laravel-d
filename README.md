@@ -1,9 +1,5 @@
 # laravel-d
 
-[![License](https://img.shields.io/github/license/Kapendev/laravel-d)](LICENSE)
-
-Repository: https://github.com/Kapendev/laravel-d
-
 *Laravel's manners, D's speed.*
 
 laravel-d is a small web framework for the [D programming language](https://dlang.org/) that tries to feel like Laravel:

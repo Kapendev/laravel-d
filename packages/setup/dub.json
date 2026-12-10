@@ -1,0 +1,17 @@
+{
+    "copyright": "Copyright \u00a9 2026, Alexandros F. G. Kapretsos",
+    "description": "A helper script that creates a new laravel-d project in the current folder.",
+    "license": "MIT",
+    "name": "setup",
+    "targetType": "executable",
+    "sourceFiles": [
+        "source/app.d"
+    ],
+    "sourcePaths": [],
+    "stringImportPaths": [
+        "source"
+    ],
+    "authors": [
+        "Alexandros F. G. Kapretsos"
+    ]
+}

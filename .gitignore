@@ -1,0 +1,23 @@
+.dub
+dub.selections.json
+docs.json
+__dummy.html
+docs/
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.exe
+*.pdb
+*.o
+*.obj
+*.lst
+/packages/setup/setup
+/packages/server/server
+/packages/server/laravel-d_server
+/packages/setup/laravel-d_setup
+
+# Build artifacts produced by DUB without an extension
+*-test-library
+*_init-exec

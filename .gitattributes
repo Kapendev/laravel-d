@@ -1,0 +1,5 @@
+* text=auto
+*.bat text eol=crlf
+scripts/run text eol=lf
+scripts/laravel_helpers/* text eol=lf
+*.d diff=d

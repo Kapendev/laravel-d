@@ -1,0 +1,26 @@
+#!/bin/env sh
+
+# Builds and runs a single-file laravel-d program without DUB.
+# Usage: ./scripts/run <file.d> [compiler] [-- program arguments]
+# Example: ./scripts/run examples/basics/_001_hello.d ldc2
+
+root_path=$(cd "$(dirname "$0")/.." && pwd)
+file=$1
+compiler=ldc2
+[ -z "$file" ] && echo "Usage: ./scripts/run <file.d> [compiler]" && exit 1
+shift
+if [ -n "$1" ] && [ "$1" != "--" ]; then
+    compiler=$1
+    shift
+fi
+[ "$1" = "--" ] && shift
+
+build_path=${TMPDIR:-/tmp}/laravel_d_build
+mkdir -p "$build_path"
+exe_path=$build_path/$(basename "$file" .d)
+
+# Source files outside the framework (for example `source/app/...`) are found with -I.
+file_folder=$(dirname "$file")
+"$compiler" -I"$root_path/source" -I"$file_folder" "$file" $(find "$root_path/source" -name '*.d') \
+    -of="$exe_path" -od="$build_path" || exit 1
+exec "$exe_path" "$@"

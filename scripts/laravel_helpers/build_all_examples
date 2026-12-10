@@ -1,0 +1,29 @@
+#!/bin/env sh
+
+# Builds every example. Examples with unit tests are built as tests and run.
+# Usage: ./scripts/laravel_helpers/build_all_examples [compiler]
+
+root_path=$(cd "$(dirname "$0")/../.." && pwd)
+compiler=${1:-ldc2}
+build_path=${TMPDIR:-/tmp}/laravel_d_examples
+mkdir -p "$build_path"
+framework_files=$(find "$root_path/source" -name '*.d')
+failed=0
+
+for file in "$root_path"/examples/*/*.d; do
+    name=$(basename "$file" .d)
+    # Examples with unit tests are built as tests and run. The others are only built.
+    if grep -q '^unittest' "$file"; then
+        "$compiler" -unittest -main -I"$root_path/source" "$file" $framework_files -of="$build_path/$name" -od="$build_path" \
+            && "$build_path/$name"
+    else
+        "$compiler" -I"$root_path/source" "$file" $framework_files -of="$build_path/$name" -od="$build_path"
+    fi
+    if [ $? -ne 0 ]; then
+        echo "FAILED: $name"
+        failed=1
+    else
+        echo "ok: $name"
+    fi
+done
+exit $failed

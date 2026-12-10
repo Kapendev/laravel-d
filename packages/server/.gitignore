@@ -1,0 +1,5 @@
+.dub
+/server
+*.o
+*.exe
+dub.selections.json

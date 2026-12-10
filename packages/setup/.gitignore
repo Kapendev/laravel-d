@@ -1,0 +1,4 @@
+.dub
+/setup
+*.o
+*.exe

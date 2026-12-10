@@ -1,0 +1,21 @@
+{
+    "authors": ["Name"],
+    "copyright": "Copyright © 2026, Name",
+    "description": "A web app made with laravel-d.",
+    "license": "proprietary",
+    "name": "app",
+    "dependencies": {"laravel-d": "*"},
+    "mainSourceFile": "source/main.d",
+    "configurations": [
+        {
+            "name": "application",
+            "targetType": "executable"
+        },
+        {
+            "name": "unittest",
+            "targetType": "executable",
+            "sourcePaths": ["source", "tests"],
+            "importPaths": ["source", "."]
+        }
+    ]
+}

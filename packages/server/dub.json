@@ -1,0 +1,12 @@
+{
+    "copyright": "Copyright \u00a9 2026, Alexandros F. G. Kapretsos",
+    "description": "A helper script that serves a folder of static files, such as the built frontend assets.",
+    "license": "MIT",
+    "name": "server",
+    "stringImportPaths": [
+        "source"
+    ],
+    "authors": [
+        "Alexandros F. G. Kapretsos"
+    ]
+}

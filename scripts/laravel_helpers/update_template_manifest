@@ -1,0 +1,8 @@
+#!/bin/env sh
+
+# Regenerates the list of files that `laravel-d:setup` embeds into its executable.
+# Run this after adding or removing a file in packages/setup/source/template.
+
+template_path=packages/setup/source/template
+(cd "$template_path" && find . -type f ! -name manifest.txt | sed 's|^\./||' | LC_ALL=C sort) > "$template_path/manifest.txt"
+echo "Wrote $template_path/manifest.txt"

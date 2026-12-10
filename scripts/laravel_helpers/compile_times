@@ -1,0 +1,30 @@
+#!/bin/env sh
+
+# Prints how long the framework and a new project take to compile, in seconds.
+# Run it before and after a change to see if the change makes compiling slower.
+# Usage: ./scripts/laravel_helpers/compile_times [compiler]
+
+root_path=$(cd "$(dirname "$0")/../.." && pwd)
+compiler=${1:-ldc2}
+template_path=$root_path/packages/setup/source/template
+build_path=${TMPDIR:-/tmp}/laravel_d_compile_times
+mkdir -p "$build_path"
+
+# Runs a command three times and prints the average.
+measure() {
+    start=$(date +%s.%N)
+    for _ in 1 2 3; do "$@" > /dev/null 2>&1; done
+    stop=$(date +%s.%N)
+    echo "$stop $start" | awk '{ printf "%.2f", ($1 - $2) / 3 }'
+}
+
+echo 'import laravel; void main() {}' > "$build_path/import_laravel.d"
+framework_files=$(find "$root_path/source" -name '*.d')
+app_files=$(find "$template_path/source/app" "$template_path/source/database" -name '*.d')
+
+echo "Framework, debug build:      $(measure $compiler -c -I"$root_path/source" $framework_files -od="$build_path")"
+echo "Framework, release build:    $(measure $compiler -c -O -release -I"$root_path/source" $framework_files -od="$build_path")"
+echo "Framework, unittest build:   $(measure $compiler -c -unittest -I"$root_path/source" $framework_files -od="$build_path")"
+echo "'import laravel;' analysis:  $(measure $compiler -o- -I"$root_path/source" "$build_path/import_laravel.d")"
+echo "New project, debug build:    $(measure $compiler -c -I"$root_path/source" -I"$template_path/source" "$template_path/source/main.d" $app_files -oq -od="$build_path")"
+echo "New project, release build:  $(measure $compiler -c -O -release -I"$root_path/source" -I"$template_path/source" "$template_path/source/main.d" $app_files -oq -od="$build_path")"

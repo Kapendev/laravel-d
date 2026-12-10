@@ -40,6 +40,36 @@ jobs:
         ./scripts/laravel_helpers/build_all_examples
         dub build :server
         dub build :setup
+  test-macos:
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: dlang-community/setup-dlang@v2
+      with:
+        compiler: ldc-latest
+    - name: Install libpq
+      run: brew install libpq
+    - name: Test
+      run: |
+        dub test
+        ./scripts/laravel_helpers/build_all_examples
+        dub build :server
+        dub build :setup
+
+  test-windows:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: dlang-community/setup-dlang@v2
+      with:
+        compiler: ldc-latest
+    - name: Test
+      run: |
+        dub test
+        dub build :server
+        dub build :setup
+      shell: bash
+
   test-template:
     runs-on: ubuntu-latest
     steps:
